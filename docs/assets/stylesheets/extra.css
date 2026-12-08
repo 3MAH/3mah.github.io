@@ -213,7 +213,9 @@
 [data-md-color-scheme="slate"] .feature__media { background: #fff; }
 /* ...except the renders with a transparent background, which sit on the page itself */
 [data-md-color-scheme] .feature__media.is-clear,
-[data-md-color-scheme] .md-typeset figure img.is-clear { background: transparent; }
+[data-md-color-scheme] .md-typeset figure img.is-clear,
+[data-md-color-scheme] .md-typeset .render-band img,
+[data-md-color-scheme] .md-typeset .showcase__render { background: transparent; }
 
 /* Buttons: navy in light mode is fine, use the accent in dark mode */
 [data-md-color-scheme="slate"] .md-typeset .md-button--primary {
@@ -500,4 +502,97 @@
   .md-header__source .md-source__icon { width: 2rem; }
   [dir=ltr] .md-header__source .md-source__icon svg { margin-left: 0.4rem; }
   [dir=rtl] .md-header__source .md-source__icon svg { margin-right: 0.4rem; }
+}
+
+/* ---------- Blender renders (pyvista-blender), transparent animated WebP ---------- */
+.md-typeset .showcase__render-link { display: block; text-align: center; }
+.md-typeset .showcase__render {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  max-height: min(34rem, 75vh);
+  border-radius: 12px;  /* the frames carry the dark band colour */
+}
+.md-typeset .render-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 0.37fr) minmax(0, 1.59fr); /* = aspect ratios of the two WebP */
+  gap: 2rem;
+  align-items: end;
+  margin: 1.5rem 0 2rem;
+}
+.md-typeset .render-pair figure { margin: 0; max-width: none; }
+.md-typeset .render-pair img { display: block; width: 100%; height: auto; margin: 0 auto; }
+.md-typeset .render-pair figcaption {
+  max-width: none;
+  margin-top: 0.8em;
+  font-size: 0.72rem;
+  color: var(--md-default-fg-color--light);
+  text-align: left;
+}
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .render-pair { grid-template-columns: 1fr; }
+  .md-typeset .render-pair__tube { max-height: 60vh; width: auto; }
+}
+/* Same dark full-width band as the gyroid strip; the (top-cropped) tube stands 1.25x taller than
+   the bar, both resting on one ground line, captions starting on one line below */
+.md-typeset .render-band {
+  grid-template-columns: minmax(0, 0.508fr) minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  column-gap: clamp(3rem, 8vw, 7rem);
+  row-gap: 0;
+  margin: 1rem calc(50% - 50vw) 2.5rem;
+  padding: 1.8rem max(1.5rem, calc(50vw - 28rem)) 1.2rem;
+  background: #18252d;
+  align-items: end;
+}
+.md-typeset .render-band figure {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+}
+.md-typeset .render-band figcaption { align-self: start; }
+.md-typeset .render-band__credit {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.68rem;
+  color: #7f8e98;
+  text-align: center;
+}
+.md-typeset .render-band__credit a { color: #a9b4bb; }
+.md-typeset .render-band figcaption { color: #a9b4bb; font-style: normal; }
+.md-typeset .render-band code { background: rgba(255, 255, 255, 0.08); color: #d5dde2; }
+.md-typeset .render-band strong { color: #e6ecef; }
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .render-band { grid-template-columns: 1fr; row-gap: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* An <img> WebP cannot be paused: show the static poster instead */
+  .md-typeset img[src*="fedoo_tube_compression.webp"] { content: url("/assets/videos/fedoo_tube_compression.png"); }
+  .md-typeset img[src*="fedoo_torsion.webp"] { content: url("/assets/videos/fedoo_torsion.png"); }
+  .md-typeset img[src$="gyroid_three_laws.webp"] { content: url("/assets/videos/gyroid_three_laws.png"); }
+}
+
+/* ---------- Full-width strip: gyroid compared across three laws ---------- */
+.md-typeset .laws-band {
+  display: block;
+  width: auto;
+  max-width: none;
+  margin: 2rem calc(50% - 50vw);
+  padding: 1rem 0 1.2rem;
+  background: #18252d;
+  text-align: center;
+}
+.md-typeset .laws-band__render {
+  display: block;
+  width: 100%;
+  max-width: 76rem;
+  height: auto;
+  margin: 0 auto;
+}
+.md-typeset .laws-band__caption {
+  max-width: 61rem;
+  margin: 0.4rem auto 0;
+  padding: 0 1rem;
+  font-size: 0.72rem;
+  color: #a9b4bb;
 }

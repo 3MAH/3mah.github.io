@@ -20,10 +20,23 @@ keywords:
 - heterogeneous materials
 - multiscale
 hide:
+- navigation
 - toc
 ---
 
 # fedoo — Nonlinear Finite Element Analysis in Python
+
+<div class="render-pair render-band">
+<figure>
+<a href="https://3mah.github.io/fedoo-docs/stable/examples/contact/ipc_tube_compression.html"><img class="render-pair__tube" src="/assets/videos/fedoo_tube_compression.webp?v=6" alt="Animation: an elasto-plastic steel tube, cut away to show its wall, folds into an accordion under axial compression" loading="lazy"></a>
+<figcaption><strong>Tube crushing</strong> — axisymmetric, finite strain, IPC self-contact, simcoon EPICP plasticity. Colour: equivalent plastic strain.</figcaption>
+</figure>
+<figure>
+<a href="https://3mah.github.io/fedoo-docs/stable/examples/plasticity/torsion_test.html"><img src="/assets/videos/fedoo_torsion.webp?v=6" alt="Animation: a neo-Hookean square bar clamped on the left is twisted by one and a quarter turns by a rigid grip, then released; its faces wind into helicoids" loading="lazy"></a>
+<figcaption><strong>Finite-strain torsion</strong> — a neo-Hookean bar (simcoon <code>NEOHC</code>) twisted by 1.25 turns through a <code>RigidTie</code> grip, updated Lagrangian. Colour: von Mises stress.</figcaption>
+</figure>
+<p class="render-band__credit">Replayed in Blender (<code>bpy</code>, Cycles) in the satin-steel studio look of the home-page gyroids · scripts in <a href="https://github.com/3MAH/3mah.github.io/tree/master/scripts/renders"><code>scripts/renders/</code></a></p>
+</div>
 
 <div class="feature feature--left">
 <img class="feature__media lib-visual is-clear" src="/assets/images/index/fedoo/fedoo_periodic_homog.png" alt="Shear stress in a periodic Kelvin cell computed with fedoo">

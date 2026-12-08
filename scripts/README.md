@@ -10,12 +10,35 @@ output PNGs are committed alongside the rest of the site.
 | --- | --- |
 | `render_simcoon.py` | Mori-Tanaka homogenization, directional stiffness rose, SMA loop, yield surfaces. Pure matplotlib + simcoon. Quick (< 10 s). |
 | `render_simcoon_identification.py` | Drives the new `EPCHA` Chaboche cyclic identification example merged into simcoon master — fits 7 parameters from 3 cyclic uniaxial tests via differential evolution and saves a brand-styled experiment-vs-fit plot to `simcoon_chaboche_identification.png`. Needs the simcoon source tree (defaults to `~/Documents/GitHub/simcoon`, override with `SIMCOON_REPO=…`); takes 1–2 min. |
+| `render_simcoon_dfa_identification.py` | Animation of the blog post "A yield surface learns its shape": a DFA foam criterion identified with `simcoon.identify.identification` and drawn as a pyvista wireframe at each step. Writes `docs/assets/videos/simcoon_dfa_identification.{webp,png}` and a GIF for social networks in `results/` (not committed). Needs simcoon >= 2.7 and pyvista; a few seconds. |
 | `render_fedoo.py` | All `docs/assets/images/index/fedoo/*.png` (plate with hole, Kelvin RVE periodic homog, IPC indentation, tube-compression triptych, beam lattice, shell pressure, hero square). Uses fedoo + simcoon (EPCHA / EPICP UMATs) + pyvista. |
 | `render_libraries.py` | The images of the two "one script, three imports" examples (`docs/assets/images/libraries/`): the elasto-plastic gyroid of the home page (periodic mesh, equivalent plastic strain, macroscopic response with its tangent modulus) and the Kelvin cell of the Libraries page (periodic mesh, shear load case, directional Young's modulus). Two stages: `mesh` (microgen with the CAD backend + gmsh + the `mmg` executables) then `render` (fedoo + simcoon + pyvista); the gyroid solve takes a few minutes and is cached in `_render_inputs/`. |
 | `render_microgen.py` | TPMS hero stack: cylinder, sphere, helix sweep, graded gyroid, surfaces grid, warm-cylinder variant. Pure pyvista, reads VTK meshes from `_render_inputs/`. |
 | `render_microgen_hero.py` | Mesh-edge close-up of the graded gyroid (`microgen_hero.png`). |
 | `render_banner_cylinder.py` | Splash banner image (`tpms_cylinder.png` — light-themed cylindrical gyroid with mesh visible). |
 | `render_voronoi.py` | 3D Voronoi polycrystal tile (`voronoi_polycrystal.png`). Pure scipy + pyvista, no mesh input. |
+
+## Blender renders (`renders/`)
+
+Animated renders of fedoo simulations, driven directly with Blender (`bpy`, Cycles) in
+the 3MAH studio look shared with the simulation handoff examples (`renders/_studio.py`).
+Output: transparent looping WebP + PNG poster in `docs/assets/videos/`.
+
+| File | What it produces |
+| --- | --- |
+| `renders/tube_compression.py` | `fedoo_tube_compression.webp` — axisymmetric tube crushing with IPC self-contact and simcoon EPICP plasticity, revolved over 270° (cut-away), coloured by the equivalent plastic strain. Home page showcase and fedoo page. Solve ≈ 30 s, render ≈ 1 s/frame. |
+| `renders/_studio.py` | Shared Blender (`bpy`) studio look of the renders: satin-steel matcap (`renders/assets/steel_matcap.png`) fading into a viridis ramp where the field rises, brushed-steel tools, transparent background. |
+| `renders/torsion.py` | `fedoo_torsion.webp` — finite-strain torsion of a neo-Hookean square bar (simcoon `NEOHC`), 1.25 turns through a `RigidTie` grip, twisted then released, coloured by von Mises. fedoo page. Solve ≈ 75 min (cached), render ≈ 1 s/frame. |
+
+They are self-contained [uv scripts](https://docs.astral.sh/uv/guides/scripts/)
+(Python 3.13, for the `bpy` wheel):
+
+```bash
+uv run scripts/renders/tube_compression.py                # Cycles, ≈ 1 s/frame
+uv run scripts/renders/tube_compression.py --encode-only  # re-encode cached frames (--size, --quality, --fps)
+```
+
+The solve and the frames are cached in `renders/.cache/` (gitignored).
 
 ## Inputs
 

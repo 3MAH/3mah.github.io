@@ -38,6 +38,20 @@ hide:
 <p>The <strong>3MAH</strong> initiative brings together three complementary, interoperable open-source libraries: <strong>simcoon</strong> for constitutive modeling and micromechanics, <strong>fedoo</strong> for nonlinear finite element analysis, and <strong>microgen</strong> for microstructure generation and meshing. Together, they provide a complete pipeline from geometry to simulation for research in mechanics of heterogeneous and architectured materials.</p>
 </div>
 
+<figure class="laws-band">
+  <img class="laws-band__render"
+       src="/assets/videos/gyroid_three_laws.webp"
+       alt="Animation: three graded gyroid lattices compressed by 40 % between rigid plates and released; the hyperelastic one springs back, the viscoelastic one recovers slowly, the elasto-plastic one stays crushed"
+       width="1600" height="372" loading="lazy">
+  <figcaption class="laws-band__caption">
+    Three material responses to highlight the effect of time relaxation (viscoelasticity)
+    and irrecoverable deformation (elastoplasticity) ·
+    One graded gyroid, three simcoon laws, compressed by 40 % and released —
+    fedoo updated-Lagrangian finite strain, tet10 elements, IPC self-contact ·
+    rendered in Blender.
+  </figcaption>
+</figure>
+
 ## From microstructure to simulation
 
 An elasto-plastic gyroid under periodic homogenization: microgen generates the unit cell and its periodic mesh, remeshed with mmg, simcoon supplies the plasticity law, fedoo applies a 2 % mean tensile strain. simcoon tensors then post-process the result: the macroscopic stress, and the tangent modulus of the cell, inverted to get the strain increment of a uniaxial stress increment, Δε = L<sub>t</sub><sup>-1</sup> : Δσ.
@@ -209,39 +223,22 @@ At 2 % mean strain the cell carries 92 MPa, for a matrix that yields at 300 MPa.
   <p class="showcase__lede">
     Plastic buckling of a thin tube under axial compression — 2D <strong>axisymmetric</strong>
     model with <strong>updated-Lagrangian</strong> finite strain,
-    <strong>self-contact</strong>, and a simcoon <strong>EPICP</strong>
+    <strong>IPC self-contact</strong>, and a simcoon <strong>EPICP</strong>
     elasto-plastic UMAT. Line-search Newton with adaptive stiffness drives
     the tube from undeformed to fully folded in a single nonlinear solve.
   </p>
-  <div class="showcase__grid showcase__grid--cols-3">
-    <figure class="showcase__cell">
-      <img class="showcase__img"
-           src="/assets/images/index/fedoo/fedoo_tube_initial.png"
-           alt="Undeformed tube — initial configuration">
-      <p class="showcase__subcaption"><strong>Initial</strong></p>
-    </figure>
-    <figure class="showcase__cell">
-      <video class="showcase__video"
-             src="/assets/images/index/fedoo/fedoo_tube_evolution.mp4"
-             poster="/assets/images/index/fedoo/fedoo_tube_initial.png"
-             autoplay loop muted playsinline preload="metadata"
-             aria-label="Tube buckling evolution from undeformed to fully folded under axial compression"></video>
-      <p class="showcase__subcaption"><strong>Evolution</strong></p>
-    </figure>
-    <figure class="showcase__cell">
-      <a href="https://3mah.github.io/fedoo-docs/stable/examples/contact/tube_compression.html">
-        <img class="showcase__img"
-             src="/assets/images/index/fedoo/fedoo_tube_final.png"
-             alt="Fully folded tube — final accordion-like configuration with equivalent plastic strain field">
-      </a>
-      <p class="showcase__subcaption"><strong>Final</strong></p>
-    </figure>
-  </div>
+  <a class="showcase__render-link" href="https://3mah.github.io/fedoo-docs/stable/examples/contact/ipc_tube_compression.html">
+    <img class="showcase__render"
+         src="/assets/videos/fedoo_tube_compression.webp?v=6"
+         alt="Animation: a steel tube, cut away to show its wall, folds into an accordion under axial compression; the plastic folds light up from steel to green and yellow"
+         loading="lazy">
+  </a>
   <p class="showcase__caption">
     E = 200 GPa · σ_y = 300 MPa · power-law isotropic hardening
     <code>σ = σ_y + k·p<sup>m</sup></code> (k = 1000, m = 0.3) ·
     240 axial elements · 3D revolution from the axisymmetric solution ·
-    field shown: equivalent plastic strain p.
+    field shown: equivalent plastic strain p ·
+    rendered in Blender (bpy).
   </p>
 </figure>
 

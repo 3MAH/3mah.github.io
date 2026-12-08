@@ -25,6 +25,10 @@ nav = [
   { "Examples" = "examples.md" },
   { "Documentation" = "documentation.md" },
   { "Research" = "gallery.md" },
+  { "Blog" = [
+    "blog/index.md",
+    { "A yield surface learns its shape" = "blog/yield-surface-learns-its-shape.md" },
+  ] },
   { "Team" = "team.md" },
 ]
 
