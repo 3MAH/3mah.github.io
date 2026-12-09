@@ -41,24 +41,21 @@ hide:
 <div class="feature feature--left">
 <img class="feature__media lib-visual is-clear" src="/assets/images/index/fedoo/fedoo_periodic_homog.png" alt="Shear stress in a periodic Kelvin cell computed with fedoo">
 <div class="feature__body"><img class="lib-logo" src="/assets/images/logo_fedoo/fedoo_wordmark.png" alt="fedoo">
-<p class="feature__excerpt">fedoo is a Python Finite Element library, highly tunable with emphasis on model reduction (PGD, AI-based models). It balances speed and ease-of-use, and integrates a non-linear solver with tools to facilitate homogenization techniques and multiscale modelling.</p>
+<p class="feature__excerpt">fedoo is an open-source Python finite element library for solid and structural mechanics, with a focus on heterogeneous materials. Its modular design makes it easy to customise while maintaining computational efficiency. It combines a nonlinear solver with finite-strain material models from simcoon and tools for periodic homogenization and multiscale modelling.</p>
 <p><a class="md-button md-button--primary" href="https://3mah.github.io/fedoo-docs/stable/">View Documentation</a></p></div>
 </div>
 
-Here are the main features:
+## Main features
 
-* Entirely written in Python 3 with an emphasis on readable, maintainable code
-* Implicit Finite Element solver for static and dynamic problems
-* Resolution of problems based on separated decomposition (PGD, POD, Reduced bases)
-* Integration with the simcoon library for finite strain constitutive laws
-* Supports 2D, 3D, beam, plate, and cohesive elements
-* Contact analysis in 2D and 3D, including self-contact
-* Geometric non-linearities
-* Periodic boundary conditions and automatic tangent matrix extraction for homogenization
-* Multi-point constraint support for complex boundary conditions
-* Embedded results visualization using the PyVista library
-* Mesh import/export from msh (GMSH) and vtk formats
-* Export results in vtk format for easy visualisation with [Paraview](https://www.paraview.org/)
+* **Interactive post-processing** with the PyVista-based fedoo viewer. Inspect fields on the deformed mesh, step through saved frames, and save or reopen results in the native HDF5-based FDH5 (`.fdh5`) format.
+* **Static and dynamic analysis** with adaptive stepping for nonlinear statics, implicit and explicit time integration for dynamics, and solvers for modal analysis and linear buckling.
+* **Solid and structural elements** for 2D, axisymmetric and 3D continuum models, as well as beams, plates, shells, laminates and cohesive interfaces.
+* **Small- and finite-strain mechanics** with total and updated Lagrangian formulations for finite strain, and simcoon integration for nonlinear material models such as plasticity, hyperelasticity and viscoelasticity.
+* **Contact and constraints** with incremental potential contact (IPC) in 2D and 3D, including friction and self-contact, plus penalty contact, rigid bodies, rigid ties and multipoint constraints.
+* **Homogenization and multiscale analysis** with periodic boundary conditions, automatic extraction of homogenized tangent stiffness and FE² analysis.
+* **Thermal and coupled analyses** for heat transfer, monolithic thermomechanical coupling and finite-strain poromechanics.
+* **Extensible Python scripting** for defining custom weak forms and solving them with the standard assembly and solver tools.
+* **Mesh and results interchange** with support for standard mesh formats such as Gmsh and VTK, and VTK export for results.
 
 ## Install
 
